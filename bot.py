@@ -12,6 +12,7 @@ from commandlist import commandlist
 from bottoken import BOT_TOKEN
 from gameoptions import games
 from championlist import champions
+from giflist import gifs
 
 
 bot = commands.Bot(command_prefix="!", intents=discord.Intents.all(), help_command=None)
@@ -64,5 +65,10 @@ async def gamepoll(ctx):
         poll.add_answer(text=picked_game)
 
     await ctx.send(poll=poll)
+
+@bot.command()
+async def gif(ctx):
+    await ctx.send(random.choice(gifs))
+# sends a random gif
 
 bot.run(BOT_TOKEN)
