@@ -1,5 +1,6 @@
 # Standard library imports
 import random
+from datetime import timedelta
 
 # Third-party imports
 import discord
@@ -48,8 +49,20 @@ async def game(ctx):
 
 @bot.command()
 async def sourcecode(ctx):
-    await ctx.send(file=discord.File(__file__))
+    await ctx.send("https://github.com/AKM-o7/discord-quote-bot-project")
 # sends source code
 
+
+@bot.command()
+async def gamepoll(ctx):
+    poll = discord.Poll(
+        question="What game should we play?",
+        duration=timedelta(hours=1),
+        multiple=False,
+    )
+    for picked_game in random.sample(games, 3):
+        poll.add_answer(text=picked_game)
+
+    await ctx.send(poll=poll)
 
 bot.run(BOT_TOKEN)

@@ -2,5 +2,6 @@ commandlist = ("**!quote** sends a random quote.\n "
                "**!sourcecode** sends this bot's sourcecode.\n"
                "**!game** suggests a random game.\n"
                "**!champ** suggests a random champion for you to play in League of Legends.\n"
+               "**!gamepoll** picks 3 random games and creates a poll.\n"
 
                )
