@@ -13,7 +13,7 @@ from bottoken import BOT_TOKEN
 from gameoptions import games
 from championlist import champions
 from giflist import gifs
-
+from gamblelist import prize
 
 bot = commands.Bot(command_prefix="!", intents=discord.Intents.all(), help_command=None)
 
@@ -65,6 +65,12 @@ async def gamepoll(ctx):
         poll.add_answer(text=picked_game)
 
     await ctx.send(poll=poll)
+    
+
+@bot.command()
+async def gamble(ctx):
+    await ctx.send(random.choice(prize))
+# either sends cute animals or gay porn
 
 @bot.command()
 async def gif(ctx):
