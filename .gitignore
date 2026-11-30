@@ -1,0 +1,8 @@
+bottoken.py
+quotelist.py
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
